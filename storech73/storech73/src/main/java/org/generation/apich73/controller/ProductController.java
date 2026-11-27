@@ -47,7 +47,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/id")
-    public ResponseEntity<void> delete(@PathVariable("id") Long id{
+    public ResponseEntity<Void> delete(@PathVariable("id") Long id{
         service.delete(id);
         return ResponseEntity.noContent().build();
     }

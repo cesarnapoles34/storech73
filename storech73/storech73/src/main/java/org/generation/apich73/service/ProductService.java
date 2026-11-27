@@ -4,6 +4,7 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import org.generation.apich73.DTO.ProductRequest;
 import org.generation.apich73.DTO.ProductResponse;
+import org.generation.apich73.exception.ProductNotFoundException;
 import org.generation.apich73.model.Product;
 import org.generation.apich73.repository.ProductRepository;
 import org.springframework.stereotype.Service;
@@ -29,13 +30,13 @@ public class ProductService {
     public List<ProductResponse> findAll(){
                  return repository.findAll().stream().map(ProductResponse::from).toList(); //SQL generada por Hibernate.
     }
-
+    //Metodo que muestra producto por ID
     public ProductResponse findId(Long id){
-                 return ProductResponse.from((id));
+                 return ProductResponse.from(requiere(id));
     }
     // Método que valida la existencia  de un producto por ID
     private Product requiere(Long id){
-                 return repository.findById(id).orElseThrow(() -> new ProfileDataException(id));
+                 return repository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
     }
 
     //Registra producto -> Método create
