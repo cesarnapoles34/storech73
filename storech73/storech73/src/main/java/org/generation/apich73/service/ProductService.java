@@ -1,6 +1,7 @@
 package org.generation.apich73.service;
 // EL service: contiene la lógica del negocio
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import org.generation.apich73.DTO.ProductRequest;
 import org.generation.apich73.DTO.ProductResponse;
 import org.generation.apich73.model.Product;
@@ -59,5 +60,7 @@ public class ProductService {
                  p.setPrice(r.price());
     }
 
+    public ProductResponse update(Long id, @Valid ProductRequest request) {
+    }
 }
 

@@ -5,6 +5,7 @@ import org.apache.coyote.Response;
 import org.generation.apich73.DTO.ProductRequest;
 import org.generation.apich73.DTO.ProductResponse;
 import org.generation.apich73.service.ProductService;
+import org.hibernate.query.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,5 +39,16 @@ public class ProductController {
     public ResponseEntity<ProductResponse> create(@Valid @RequestBody ProductRequest request){
         ProductResponse ressult=service.create(request);
         return ResponseEntity.created(URI.create("/api/products"+ressult.id())).body(ressult);
+    }
+
+    @PutMapping
+    public ProductResponse update(@PathVariable("id")Long id, @Valid @RequestBody ProductRequest request){
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/id")
+    public ResponseEntity<void> delete(@PathVariable("id") Long id{
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
