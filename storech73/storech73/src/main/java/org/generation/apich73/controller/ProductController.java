@@ -1,11 +1,16 @@
 package org.generation.apich73.controller;
 // Importamos SpringWeb:- SpringMVC - Asocia a peticiones de tipo GET con métodos de JAVA
+import jakarta.validation.Valid;
+import org.apache.coyote.Response;
+import org.generation.apich73.DTO.ProductRequest;
+import org.generation.apich73.DTO.ProductResponse;
 import org.generation.apich73.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping; // Asociar con un método
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 import org.generation.apich73.model.Product;
+
+import java.net.URI;
 import java.util.List;
 
 @RestController// Indica a Spring que esta clase funcionara como un Controlador REST, recibe y etiende peticiones.
@@ -22,5 +27,16 @@ public class ProductController {
     @GetMapping//Permite asociar un método de tipo GET (Obtener)
     public List<Product> findAll(){
         return service.findAll();
+    }
+
+    @GetMapping("/{id})
+    public ProductResponse findById(@PathVariable("id") Long id){
+        return service.findId(id);
+    }
+
+    @PostMapping
+    public ResponseEntity<ProductResponse> create(@Valid @RequestBody ProductRequest request){
+        ProductResponse ressult=service.create(request);
+        return ResponseEntity.created(URI.create("/api/products"+ressult.id())).body(ressult);
     }
 }

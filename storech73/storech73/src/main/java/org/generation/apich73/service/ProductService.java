@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import java.awt.color.ProfileDataException;
 import java.util.List;
 
+import static org.apache.tomcat.jni.SSLConf.apply;
+
 // Anotacipon que le indica a Spring, que será la capa del servicio,y su responsaiblidad es contener la lógica dle negocio.
 
 
@@ -44,6 +46,18 @@ public class ProductService {
 
     }
 
+    //Eliminar un producto -> Método delete
+    @Transactional
+    public void delete(Long id){
+                 repository.delete(requiere(id));
+    }
+
+
+    private void apply(Product p, ProductRequest r){
+                 p.setName(r.name());
+                 p.setDescription(r.description());
+                 p.setPrice(r.price());
+    }
 
 }
 
